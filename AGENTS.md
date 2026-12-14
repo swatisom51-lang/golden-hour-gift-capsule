@@ -30,5 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Capsule messages are only read and written through the `create_capsule` / `get_capsule` database functions (called from `src/lib/capsules.server.ts`); the `capsules` table has no direct access. Why: the lock must be enforced by the database, never by browser code.
+- Capsule messages and gift contents are only read and written through database functions (`create_capsule_with_key`, `get_capsule`, `get_capsule_gift`, `get_capsule_for_edit`, `save_capsule_content`, called from `src/lib/capsules.server.ts`); the `capsules` table has no direct access. Why: the lock must be enforced by the database, never by browser code.
+- Editing a capsule has no accounts: every edit server function checks the capsule's private edit key, which the sender's browser keeps (`src/lib/saved-capsules.ts`). Why: senders never sign in.
+- Capsule photos live in the private `capsule-photos` bucket with no storage policies; the server hands out signed upload slots and signed view links only after checking the edit key or the unlock time. Why: photos are locked like the message.
+- Database changes are additive (new functions beside old ones). Why: preview and the published site share one database.
 - Decorative backgrounds use deterministic positions (`src/components/Atmosphere.tsx`), never `Math.random()` at render. Why: avoids server/browser render mismatches.

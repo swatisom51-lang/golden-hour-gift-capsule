@@ -7,10 +7,10 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { Lock } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Atmosphere } from "@/components/Atmosphere";
-import { Candles } from "@/components/Candles";
+import { Journey } from "@/components/Journey";
 import { getCapsule } from "@/lib/capsules.functions";
 import { splitRemaining } from "@/lib/countdown";
 
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/c/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(capsuleQuery(params.slug)),
   head: ({ loaderData }) => {
     const title = loaderData
-      ? `A birthday capsule for ${loaderData.recipientName} · Golden Hour Capsule`
+      ? `A gift capsule for ${loaderData.recipientName} · Golden Hour Capsule`
       : "Golden Hour Capsule";
     const description = "Something special is sealed inside. It opens when the time is right.";
     return {
@@ -95,8 +95,6 @@ function CapsuleError({ reset }: ErrorComponentProps) {
   );
 }
 
-const CONFETTI_COLORS = ["#f6e3a1", "#e5b94e", "#b8862b", "#fff6dc", "#e9a3a0"];
-
 function CapsulePage() {
   const { slug } = Route.useParams();
   const { data, refetch, isFetching } = useSuspenseQuery(capsuleQuery(slug));
@@ -128,63 +126,16 @@ function CapsulePage() {
     }
   }, [now, data.unlocked, remaining, refetch]);
 
-  const celebrate = useCallback(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    void import("canvas-confetti").then(({ default: confetti }) => {
-      const base = { colors: CONFETTI_COLORS, disableForReducedMotion: true, ticks: 260 };
-      void confetti({ ...base, particleCount: 120, spread: 80, origin: { y: 0.6 } });
-      window.setTimeout(() => {
-        void confetti({ ...base, particleCount: 70, angle: 60, spread: 65, origin: { x: 0, y: 0.7 } });
-        void confetti({ ...base, particleCount: 70, angle: 120, spread: 65, origin: { x: 1, y: 0.7 } });
-      }, 350);
-    });
-  }, []);
-
-  useEffect(() => {
-    if (data.unlocked) celebrate();
-  }, [data.unlocked, celebrate]);
-
   const from = data.senderName ? `from ${data.senderName}` : null;
 
   if (data.unlocked && data.message !== null) {
     return (
-      <Shell>
-        <div className="reveal w-full">
-          <Candles />
-          <p className="mt-8 text-xs uppercase tracking-[0.5em] text-muted-foreground">
-            Happy Birthday
-          </p>
-          <h1 className="mt-3 font-display text-6xl font-medium italic leading-tight sm:text-7xl">
-            <span className="text-gold-gradient">{data.recipientName}</span>
-          </h1>
-          <p className="mt-3 text-muted-foreground">
-            The wait is over. This was written just for you.
-          </p>
-        </div>
-        <article
-          className="glass-card reveal mt-9 w-full rounded-2xl p-7 text-left sm:p-10"
-          style={{ animationDelay: "0.5s" }}
-        >
-          <p
-            data-testid="capsule-message"
-            className="whitespace-pre-wrap break-words font-display text-2xl leading-relaxed"
-          >
-            {data.message}
-          </p>
-          {data.senderName ? (
-            <p className="mt-8 text-right font-display text-xl italic text-primary">
-              — with love, {data.senderName}
-            </p>
-          ) : null}
-        </article>
-        <button
-          type="button"
-          onClick={celebrate}
-          className="mt-8 rounded-full border border-primary/60 px-6 py-3 text-xs font-medium uppercase tracking-[0.25em] text-primary transition hover:bg-primary/10"
-        >
-          Celebrate again
-        </button>
-      </Shell>
+      <Journey
+        recipientName={data.recipientName}
+        senderName={data.senderName}
+        message={data.message}
+        gift={data.gift}
+      />
     );
   }
 
@@ -199,7 +150,7 @@ function CapsulePage() {
   return (
     <Shell>
       <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">
-        A birthday capsule
+        A gift capsule
       </p>
       <div className="seal-ring mt-8 flex size-24 items-center justify-center rounded-full bg-card/60 text-primary">
         <Lock className="size-9" aria-hidden="true" />

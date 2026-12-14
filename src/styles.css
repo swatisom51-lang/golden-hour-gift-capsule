@@ -34,7 +34,11 @@
   --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
   --color-gold-soft: var(--gold-soft);
   --color-gold-deep: var(--gold-deep);
-  --color-heart: var(--heart);
+  --color-peach: var(--peach);
+  --color-lavender: var(--lavender);
+  --color-amber: var(--amber);
+  --color-paper: var(--paper);
+  --color-paper-foreground: var(--paper-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -77,50 +81,62 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Single dark, black-and-gold theme. */
+/* Single twilight theme: golden-hour fantasy in champagne gold, amber, peach, ivory and lavender. */
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
-  --background: oklch(0.115 0.008 75);
-  --foreground: oklch(0.94 0.03 90);
-  --card: oklch(0.16 0.012 78);
-  --card-foreground: oklch(0.94 0.03 90);
-  --popover: oklch(0.16 0.012 78);
-  --popover-foreground: oklch(0.94 0.03 90);
-  --primary: oklch(0.81 0.125 85);
-  --primary-foreground: oklch(0.15 0.02 75);
-  --secondary: oklch(0.21 0.02 80);
-  --secondary-foreground: oklch(0.94 0.03 90);
-  --muted: oklch(0.2 0.015 80);
-  --muted-foreground: oklch(0.72 0.045 88);
-  --accent: oklch(0.24 0.03 82);
-  --accent-foreground: oklch(0.94 0.03 90);
-  --destructive: oklch(0.7 0.19 22);
+  --background: oklch(0.17 0.04 315);
+  --foreground: oklch(0.96 0.025 85);
+  --card: oklch(0.23 0.045 315);
+  --card-foreground: oklch(0.96 0.025 85);
+  --popover: oklch(0.23 0.045 315);
+  --popover-foreground: oklch(0.96 0.025 85);
+  --primary: oklch(0.86 0.095 85);
+  --primary-foreground: oklch(0.2 0.04 320);
+  --secondary: oklch(0.28 0.05 310);
+  --secondary-foreground: oklch(0.96 0.025 85);
+  --muted: oklch(0.26 0.04 315);
+  --muted-foreground: oklch(0.83 0.04 70);
+  --accent: oklch(0.32 0.06 305);
+  --accent-foreground: oklch(0.96 0.025 85);
+  --destructive: oklch(0.74 0.17 22);
   --destructive-foreground: oklch(0.98 0.01 90);
-  --border: oklch(0.81 0.125 85 / 22%);
-  --input: oklch(0.81 0.125 85 / 28%);
-  --ring: oklch(0.81 0.125 85);
-  --chart-1: oklch(0.81 0.125 85);
-  --chart-2: oklch(0.72 0.12 20);
-  --chart-3: oklch(0.65 0.1 70);
-  --chart-4: oklch(0.9 0.08 95);
-  --chart-5: oklch(0.55 0.09 60);
-  --sidebar: oklch(0.16 0.012 78);
-  --sidebar-foreground: oklch(0.94 0.03 90);
-  --sidebar-primary: oklch(0.81 0.125 85);
-  --sidebar-primary-foreground: oklch(0.15 0.02 75);
-  --sidebar-accent: oklch(0.24 0.03 82);
-  --sidebar-accent-foreground: oklch(0.94 0.03 90);
-  --sidebar-border: oklch(0.81 0.125 85 / 22%);
-  --sidebar-ring: oklch(0.81 0.125 85);
+  --border: oklch(0.86 0.095 85 / 24%);
+  --input: oklch(0.86 0.095 85 / 30%);
+  --ring: oklch(0.86 0.095 85);
+  --chart-1: oklch(0.86 0.095 85);
+  --chart-2: oklch(0.83 0.09 50);
+  --chart-3: oklch(0.78 0.08 300);
+  --chart-4: oklch(0.8 0.14 72);
+  --chart-5: oklch(0.95 0.05 90);
+  --sidebar: oklch(0.23 0.045 315);
+  --sidebar-foreground: oklch(0.96 0.025 85);
+  --sidebar-primary: oklch(0.86 0.095 85);
+  --sidebar-primary-foreground: oklch(0.2 0.04 320);
+  --sidebar-accent: oklch(0.32 0.06 305);
+  --sidebar-accent-foreground: oklch(0.96 0.025 85);
+  --sidebar-border: oklch(0.86 0.095 85 / 24%);
+  --sidebar-ring: oklch(0.86 0.095 85);
 
-  --gold-soft: oklch(0.92 0.08 95);
-  --gold-deep: oklch(0.62 0.11 72);
-  --heart: oklch(0.72 0.12 20);
+  --gold-soft: oklch(0.95 0.05 90);
+  --gold-deep: oklch(0.72 0.13 70);
+  --peach: oklch(0.83 0.09 50);
+  --lavender: oklch(0.78 0.08 300);
+  --amber: oklch(0.8 0.14 72);
+  --paper: oklch(0.97 0.02 85);
+  --paper-foreground: oklch(0.28 0.04 320);
+  --night: oklch(0.14 0.05 290);
   --flame: oklch(0.82 0.16 75);
   --flame-core: oklch(0.98 0.05 100);
   --gradient-gold: linear-gradient(135deg, var(--gold-soft), var(--primary) 45%, var(--gold-deep));
-  --shadow-glow: 0 0 0 1px oklch(0.81 0.125 85 / 8%), 0 30px 80px -30px oklch(0.81 0.125 85 / 35%);
+  --gradient-dusk: linear-gradient(
+    180deg,
+    oklch(0.21 0.07 295),
+    var(--background) 45%,
+    oklch(0.27 0.075 40) 100%
+  );
+  --gradient-night: linear-gradient(180deg, var(--night), oklch(0.2 0.07 300) 70%, oklch(0.3 0.08 330));
+  --shadow-glow: 0 0 0 1px oklch(0.86 0.095 85 / 8%), 0 30px 80px -30px oklch(0.8 0.14 72 / 40%);
 }
 
 @layer base {
@@ -130,11 +146,9 @@
 
   body {
     background-color: var(--color-background);
-    background-image: radial-gradient(
-      ellipse 90% 60% at 50% 0%,
-      oklch(0.81 0.125 85 / 12%),
-      transparent 70%
-    );
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 100%, oklch(0.8 0.14 72 / 16%), transparent 70%),
+      var(--gradient-dusk);
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -150,16 +164,20 @@
 }
 
 @utility glass-card {
-  background: color-mix(in oklab, var(--card) 82%, transparent);
+  background: color-mix(in oklab, var(--card) 72%, transparent);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-glow);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+}
+
+@utility bg-night {
+  background-image: var(--gradient-night);
 }
 
 @utility btn-gold {
   background-image: var(--gradient-gold);
   color: var(--primary-foreground);
-  box-shadow: 0 10px 40px -12px oklch(0.81 0.125 85 / 60%);
+  box-shadow: 0 10px 40px -12px oklch(0.8 0.14 72 / 65%);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
@@ -174,29 +192,53 @@
   }
 }
 
+/* ---------- Atmosphere ---------- */
 .star {
   position: absolute;
   border-radius: 9999px;
   background: var(--gold-soft);
-  box-shadow: 0 0 6px 1px oklch(0.92 0.08 95 / 70%);
+  box-shadow: 0 0 6px 1px oklch(0.95 0.05 90 / 70%);
   animation: twinkle 4s ease-in-out infinite;
 }
 
 .orb {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, oklch(0.81 0.125 85 / 16%), transparent 65%);
+  background: radial-gradient(circle, oklch(0.83 0.09 50 / 15%), transparent 65%);
   transform: translate(-50%, -50%);
   animation: drift 14s ease-in-out infinite alternate;
 }
 
-.heart {
+.firefly {
   position: absolute;
-  bottom: -40px;
-  color: var(--heart);
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--gold-soft);
+  box-shadow: 0 0 12px 4px oklch(0.8 0.14 72 / 70%);
   opacity: 0;
-  text-shadow: 0 0 12px oklch(0.72 0.12 20 / 70%);
-  animation: float-up 20s linear infinite;
+  animation: firefly 12s ease-in-out infinite;
+}
+
+.dust {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: var(--primary);
+  opacity: 0;
+  animation: dust-rise 18s linear infinite;
+}
+
+.butterfly {
+  position: absolute;
+  bottom: -30px;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px oklch(0.83 0.09 50 / 80%));
+  animation: butterfly-path 26s linear infinite;
+  & svg {
+    display: block;
+    animation: flutter 0.45s ease-in-out infinite alternate;
+  }
 }
 
 .flame {
@@ -214,17 +256,278 @@
 
 .candle-body {
   background: linear-gradient(90deg, var(--gold-deep), var(--gold-soft) 45%, var(--gold-deep));
-  box-shadow: 0 0 24px -4px oklch(0.81 0.125 85 / 45%);
+  box-shadow: 0 0 24px -4px oklch(0.86 0.095 85 / 45%);
 }
 
 .reveal {
   animation: reveal 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.seal-ring {
+.scene-in {
+  animation: scene-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.backdrop-in {
+  animation: fade-in 1.4s ease both;
+}
+
+.seal-ring,
+.btn-glow {
   animation: pulse-glow 3.2s ease-in-out infinite;
 }
 
+.bob {
+  animation: bob 5s ease-in-out infinite;
+}
+
+/* ---------- Gift box (CSS 3D) ---------- */
+.giftbox-stage {
+  perspective: 900px;
+  padding: 3.5rem 2rem 1.5rem;
+}
+
+.giftbox {
+  --s: 8.5rem;
+  --h: calc(var(--s) / 2);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-34deg);
+  animation: box-bob 4s ease-in-out infinite;
+}
+
+.gb-face,
+.gb-lid-part {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--gold-soft), var(--primary) 50%, var(--gold-deep));
+  border: 1px solid oklch(0.95 0.05 90 / 60%);
+}
+
+.gb-front {
+  transform: translateZ(var(--h));
+}
+.gb-back {
+  transform: rotateY(180deg) translateZ(var(--h));
+  filter: brightness(0.7);
+}
+.gb-right {
+  transform: rotateY(90deg) translateZ(var(--h));
+  filter: brightness(0.86);
+}
+.gb-left {
+  transform: rotateY(-90deg) translateZ(var(--h));
+  filter: brightness(0.7);
+}
+.gb-bottom {
+  transform: rotateX(-90deg) translateZ(var(--h));
+  filter: brightness(0.6);
+}
+
+.gb-glow {
+  position: absolute;
+  inset: 4%;
+  transform: rotateX(90deg) translateZ(calc(var(--h) * 0.7));
+  background: radial-gradient(circle, var(--flame-core), var(--amber) 55%, transparent 75%);
+  opacity: 0;
+  transition: opacity 1s ease 0.3s;
+}
+
+.gb-lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0 calc(var(--h) * -1);
+  transition: transform 1.4s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.gb-lid-top {
+  transform: rotateX(90deg) translateZ(calc(var(--h) + 1px)) scale(1.08);
+  filter: brightness(1.08);
+}
+.gb-lid-front {
+  inset: 0 0 auto 0;
+  height: 26%;
+  transform: translateZ(calc(var(--h) * 1.08)) scaleX(1.08);
+}
+.gb-lid-right {
+  inset: 0 0 auto 0;
+  height: 26%;
+  transform: rotateY(90deg) translateZ(calc(var(--h) * 1.08)) scaleX(1.08);
+  filter: brightness(0.86);
+}
+.gb-lid-left {
+  inset: 0 0 auto 0;
+  height: 26%;
+  transform: rotateY(-90deg) translateZ(calc(var(--h) * 1.08)) scaleX(1.08);
+  filter: brightness(0.7);
+}
+
+.gb-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 20%;
+  background: linear-gradient(90deg, var(--peach), var(--paper) 50%, var(--peach));
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  transition:
+    transform 1.3s cubic-bezier(0.6, 0, 0.3, 1),
+    opacity 1.3s ease;
+}
+.gb-ribbon-cross {
+  transform: translateX(-50%) rotate(90deg);
+  transform-origin: 50% 50%;
+}
+
+.gb-bow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 56%;
+  height: 26%;
+  transform: translate(-50%, -100%);
+  transition:
+    transform 1.3s cubic-bezier(0.6, 0, 0.3, 1),
+    opacity 1.3s ease;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    height: 100%;
+    border: 6px solid var(--paper);
+    background: oklch(0.83 0.09 50 / 55%);
+  }
+  &::before {
+    left: 0;
+    border-radius: 80% 20% 20% 80% / 60% 40% 60% 40%;
+  }
+  &::after {
+    right: 0;
+    border-radius: 20% 80% 80% 20% / 40% 60% 40% 60%;
+  }
+}
+
+.giftbox[data-stage="unwrapping"] .gb-ribbon,
+.giftbox[data-stage="open"] .gb-ribbon {
+  transform: translateX(-50%) scaleY(0);
+  opacity: 0;
+}
+.giftbox[data-stage="unwrapping"] .gb-ribbon-cross,
+.giftbox[data-stage="open"] .gb-ribbon-cross {
+  transform: translateX(-50%) rotate(90deg) scaleY(0);
+}
+.giftbox[data-stage="unwrapping"] .gb-bow,
+.giftbox[data-stage="open"] .gb-bow {
+  transform: translate(-50%, -260%) scale(0.4) rotate(40deg);
+  opacity: 0;
+}
+.giftbox[data-stage="open"] .gb-lid {
+  transform: rotateX(112deg);
+}
+.giftbox[data-stage="open"] .gb-glow {
+  opacity: 1;
+}
+
+/* ---------- Polaroids, envelopes, stars, flip cards ---------- */
+.polaroid {
+  background: var(--paper);
+  color: var(--paper-foreground);
+  padding: 0.5rem 0.5rem 1.6rem;
+  border-radius: 4px;
+  box-shadow:
+    0 14px 30px -14px oklch(0.1 0.03 300 / 80%),
+    0 0 34px -6px oklch(0.8 0.14 72 / 55%);
+  transition: scale 0.3s ease;
+  &:hover,
+  &:focus-visible {
+    scale: 1.05;
+  }
+}
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 0.5rem;
+  background: linear-gradient(160deg, var(--paper), oklch(0.9 0.05 60));
+  box-shadow:
+    0 14px 30px -14px oklch(0.1 0.03 300 / 80%),
+    0 0 36px -4px oklch(0.8 0.14 72 / 60%);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+    background: oklch(0.88 0.06 55);
+  }
+}
+.envelope-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, oklch(0.86 0.07 50), oklch(0.92 0.045 70));
+  transform-origin: 50% 0;
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: var(--gradient-gold);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 14px 2px oklch(0.8 0.14 72 / 70%);
+  transition: opacity 0.4s ease;
+}
+.envelope[data-open="true"] .envelope-flap {
+  transform: rotateX(180deg);
+}
+.envelope[data-open="true"] .envelope-seal {
+  opacity: 0;
+}
+
+.wish-star {
+  color: var(--primary);
+  filter: drop-shadow(0 0 10px oklch(0.8 0.14 72 / 90%));
+  animation: twinkle-soft 3.4s ease-in-out infinite;
+  transition: scale 0.4s ease;
+  &[data-open="true"] {
+    color: var(--gold-soft);
+    scale: 1.35;
+    animation: none;
+  }
+}
+
+.flip {
+  perspective: 900px;
+}
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  & > * {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+  }
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+.flip[data-flipped="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Keyframes ---------- */
 @keyframes twinkle {
   0%,
   100% {
@@ -234,6 +537,18 @@
   50% {
     opacity: 1;
     transform: scale(1.15);
+  }
+}
+
+@keyframes twinkle-soft {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
@@ -248,23 +563,75 @@
   }
 }
 
-@keyframes float-up {
+@keyframes firefly {
   0% {
-    transform: translate(0, 0) rotate(-8deg);
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(40px, -30px);
+    opacity: 0.25;
+  }
+  55% {
+    transform: translate(-20px, -60px);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(30px, -90px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(0, -120px);
+    opacity: 0;
+  }
+}
+
+@keyframes dust-rise {
+  0% {
+    transform: translate(0, 0);
     opacity: 0;
   }
   10% {
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate(24px, -55vh) rotate(8deg);
-  }
-  90% {
-    opacity: 0.4;
+    opacity: 0.7;
   }
   100% {
-    transform: translate(-10px, -115vh) rotate(-6deg);
+    transform: translate(30px, -110vh);
     opacity: 0;
+  }
+}
+
+@keyframes butterfly-path {
+  0% {
+    transform: translate(0, 0) rotate(10deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  30% {
+    transform: translate(8vw, -30vh) rotate(-12deg);
+  }
+  60% {
+    transform: translate(-6vw, -65vh) rotate(14deg);
+  }
+  92% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(5vw, -110vh) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flutter {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.3);
   }
 }
 
@@ -295,17 +662,59 @@
   }
 }
 
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes box-bob {
+  0%,
+  100% {
+    transform: rotateX(-24deg) rotateY(-34deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(-24deg) rotateY(-28deg) translateY(-8px);
+  }
+}
+
 @keyframes pulse-glow {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px oklch(0.81 0.125 85 / 35%),
-      0 0 40px 0 oklch(0.81 0.125 85 / 18%);
+      0 0 0 1px oklch(0.86 0.095 85 / 35%),
+      0 0 40px 0 oklch(0.8 0.14 72 / 22%);
   }
   50% {
     box-shadow:
-      0 0 0 1px oklch(0.81 0.125 85 / 60%),
-      0 0 80px 10px oklch(0.81 0.125 85 / 32%);
+      0 0 0 1px oklch(0.86 0.095 85 / 60%),
+      0 0 80px 10px oklch(0.8 0.14 72 / 40%);
   }
 }
 
@@ -314,10 +723,28 @@
   .orb,
   .flame,
   .reveal,
-  .seal-ring {
+  .scene-in,
+  .backdrop-in,
+  .seal-ring,
+  .btn-glow,
+  .bob,
+  .giftbox,
+  .wish-star {
     animation: none;
   }
-  .heart {
+  .firefly,
+  .dust,
+  .butterfly {
     display: none;
+  }
+  .gb-lid,
+  .gb-ribbon,
+  .gb-bow,
+  .gb-glow,
+  .envelope-flap,
+  .flip-inner,
+  .polaroid,
+  .wish-star {
+    transition: none;
   }
 }

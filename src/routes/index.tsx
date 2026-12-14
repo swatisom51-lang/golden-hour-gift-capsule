@@ -1,16 +1,18 @@
 import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Check, Copy, Lock, MessageCircle } from "lucide-react";
+import { Check, Copy, Lock, MessageCircle, Sparkles } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { Atmosphere } from "@/components/Atmosphere";
 import { Candles } from "@/components/Candles";
 import { createCapsule } from "@/lib/capsules.functions";
+import { fieldClass, labelClass } from "@/lib/form-styles";
+import { readSaved, rememberCapsule, type SavedCapsule as Saved } from "@/lib/saved-capsules";
 
-const TITLE = "Golden Hour Capsule — a birthday wish, sealed in time";
+const TITLE = "Golden Hour Capsule — a little gift, sealed in time";
 const DESCRIPTION =
-  "Write a birthday message, lock it until the exact moment you choose, and send the link on WhatsApp.";
+  "Seal a message, photos and little surprises in an enchanted gift that opens at the exact moment you choose.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -28,26 +30,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Saved = { slug: string; recipientName: string; unlockAt: string };
-const STORAGE_KEY = "ghc:capsules";
-
-function readSaved(): Saved[] {
-  try {
-    const raw: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]");
-    if (!Array.isArray(raw)) return [];
-    return raw.filter(
-      (x): x is Saved =>
-        typeof x === "object" &&
-        x !== null &&
-        typeof (x as Saved).slug === "string" &&
-        typeof (x as Saved).recipientName === "string" &&
-        typeof (x as Saved).unlockAt === "string",
-    );
-  } catch {
-    return [];
-  }
-}
-
 function toLocalInput(d: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -56,10 +38,6 @@ function toLocalInput(d: Date): string {
 function formatWhen(iso: string): string {
   return new Date(iso).toLocaleString(undefined, { dateStyle: "long", timeStyle: "short" });
 }
-
-const fieldClass =
-  "w-full rounded-lg border border-input bg-background/60 px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/60 outline-hidden transition focus:border-primary focus:ring-3 focus:ring-ring/30";
-const labelClass = "mb-2 block text-xs uppercase tracking-[0.25em] text-muted-foreground";
 
 function Index() {
   const [recipientName, setRecipientName] = useState("");
@@ -101,14 +79,8 @@ function Index() {
             setError(res.error);
             return;
           }
-          const entry: Saved = { slug: res.slug, recipientName: name, unlockAt };
-          const next = [entry, ...readSaved()].slice(0, 20);
-          try {
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-          } catch {
-            // storage unavailable: the capsule itself is still saved online
-          }
-          setSaved(next);
+          const entry: Saved = { slug: res.slug, recipientName: name, unlockAt, editKey: res.editKey };
+          setSaved(rememberCapsule(entry));
           setCreated(entry);
           setMessage("");
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -130,12 +102,12 @@ function Index() {
             <Candles />
           </div>
           <h1 className="mt-8 font-display text-5xl font-medium leading-[1.05] sm:text-6xl">
-            A birthday wish,
+            A little gift,
             <br />
             <span className="text-gold-gradient italic">sealed in time</span>
           </h1>
           <p className="mx-auto mt-5 max-w-sm text-base text-muted-foreground">
-            Write your message, choose the moment it opens, and send the link. Not a second sooner.
+            Write your message, choose the moment it opens, then fill it with photos and surprises.
           </p>
         </header>
 
@@ -184,7 +156,7 @@ function Index() {
                 rows={7}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Happy birthday, my love…"
+                placeholder="Dear friend…"
                 className={`${fieldClass} resize-y font-display text-xl leading-relaxed`}
               />
             </div>
@@ -232,23 +204,34 @@ function Index() {
             <ul className="mt-5 space-y-3">
               {saved.map((c) => (
                 <li key={c.slug}>
-                  <Link
-                    to="/c/$slug"
-                    params={{ slug: c.slug }}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-border bg-card/50 px-5 py-4 transition hover:border-primary"
-                  >
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl border border-border bg-card/50 px-5 py-4">
                     <span className="min-w-0">
-                      <span className="block truncate font-display text-xl">
-                        For {c.recipientName}
-                      </span>
+                      <span className="block truncate font-display text-xl">For {c.recipientName}</span>
                       <span className="block truncate text-xs text-muted-foreground">
                         Opens {formatWhen(c.unlockAt)}
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs uppercase tracking-[0.2em] text-primary">
-                      View
+                    <span className="flex shrink-0 items-center gap-4 text-xs uppercase tracking-[0.2em] text-primary">
+                      {c.editKey ? (
+                        <Link
+                          to="/edit/$slug"
+                          params={{ slug: c.slug }}
+                          aria-label={`Edit the capsule for ${c.recipientName}`}
+                          className="py-2 underline-offset-4 hover:underline"
+                        >
+                          Edit
+                        </Link>
+                      ) : null}
+                      <Link
+                        to="/c/$slug"
+                        params={{ slug: c.slug }}
+                        aria-label={`View the capsule for ${c.recipientName}`}
+                        className="py-2 underline-offset-4 hover:underline"
+                      >
+                        View
+                      </Link>
                     </span>
-                  </Link>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -267,7 +250,7 @@ function SharePanel({ capsule, onAnother }: { capsule: Saved; onAnother: () => v
     setUrl(`${window.location.origin}/c/${capsule.slug}`);
   }, [capsule.slug]);
 
-  const shareText = `🎂 ${capsule.recipientName}, I've sealed a birthday surprise for you. It opens when the time is right ✨\n${url}`;
+  const shareText = `✨ ${capsule.recipientName}, I've sealed a little gift for you. It opens when the time is right.\n${url}`;
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   async function copy() {
@@ -291,6 +274,17 @@ function SharePanel({ capsule, onAnother }: { capsule: Saved; onAnother: () => v
         {formatWhen(capsule.unlockAt)}
       </p>
 
+      {capsule.editKey ? (
+        <Link
+          to="/edit/$slug"
+          params={{ slug: capsule.slug }}
+          className="btn-gold btn-glow mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-medium uppercase tracking-[0.2em]"
+        >
+          <Sparkles className="size-4" aria-hidden="true" />
+          Fill it with surprises
+        </Link>
+      ) : null}
+
       <label htmlFor="share-link" className={`${labelClass} mt-7 text-left`}>
         Capsule link
       </label>
@@ -307,7 +301,7 @@ function SharePanel({ capsule, onAnother }: { capsule: Saved; onAnother: () => v
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-medium uppercase tracking-[0.2em]"
+          className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/60 px-6 py-4 text-sm font-medium uppercase tracking-[0.2em] text-primary transition hover:bg-primary/10"
         >
           <MessageCircle className="size-4" aria-hidden="true" />
           Send on WhatsApp

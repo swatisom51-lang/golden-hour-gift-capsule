@@ -17,6 +17,8 @@ export type Database = {
       capsules: {
         Row: {
           created_at: string
+          edit_key: string | null
+          gift: Json | null
           id: string
           message: string
           recipient_name: string
@@ -27,6 +29,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          edit_key?: string | null
+          gift?: Json | null
           id?: string
           message: string
           recipient_name: string
@@ -36,6 +40,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          edit_key?: string | null
+          gift?: Json | null
           id?: string
           message?: string
           recipient_name?: string
@@ -59,6 +65,18 @@ export type Database = {
         }
         Returns: string
       }
+      create_capsule_with_key: {
+        Args: {
+          p_message: string
+          p_recipient: string
+          p_sender: string
+          p_unlock_at: string
+        }
+        Returns: {
+          capsule_key: string
+          capsule_slug: string
+        }[]
+      }
       get_capsule: {
         Args: { p_slug: string }
         Returns: {
@@ -69,6 +87,21 @@ export type Database = {
           unlock_at: string
           unlocked: boolean
         }[]
+      }
+      get_capsule_for_edit: {
+        Args: { p_key: string; p_slug: string }
+        Returns: {
+          gift: Json
+          message: string
+          recipient_name: string
+          sender_name: string
+          unlock_at: string
+        }[]
+      }
+      get_capsule_gift: { Args: { p_slug: string }; Returns: Json }
+      save_capsule_content: {
+        Args: { p_gift: Json; p_key: string; p_message: string; p_slug: string }
+        Returns: boolean
       }
     }
     Enums: {
