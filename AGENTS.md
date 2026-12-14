@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Capsule messages are only read and written through the `create_capsule` / `get_capsule` database functions (called from `src/lib/capsules.server.ts`); the `capsules` table has no direct access. Why: the lock must be enforced by the database, never by browser code.
+- Decorative backgrounds use deterministic positions (`src/components/Atmosphere.tsx`), never `Math.random()` at render. Why: avoids server/browser render mismatches.
