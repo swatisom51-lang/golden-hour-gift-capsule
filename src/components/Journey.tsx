@@ -188,21 +188,7 @@ export function Journey({ recipientName, senderName, message, gift, onClose }: J
 }
 
 function Backdrop({ scene }: { scene: SceneId }) {
-  if (scene === "entrance") {
-    return (
-      <div key="garden" aria-hidden="true" className="backdrop-in fixed inset-0 z-0">
-        <img
-          src={gardenUrl}
-          alt=""
-          width={1600}
-          height={1200}
-          fetchPriority="high"
-          className="size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-background/50 via-background/30 to-background/75" />
-      </div>
-    );
-  }
+  if (scene === "entrance") return <GardenBackdrop />;
   if (scene === "sky") {
     return (
       <div key="sky" aria-hidden="true" className="backdrop-in fixed inset-0 z-0">
@@ -244,6 +230,56 @@ function Entrance({ name, onEnter }: { name: string; onEnter: () => void }) {
 }
 
 type BoxStage = "closed" | "unwrapping" | "open";
+
+/** The golden gift box on its own, so the waiting page can show it still wrapped. */
+export function GiftBox({ stage }: { stage: BoxStage }) {
+  return (
+    <span className="giftbox block" data-stage={stage} data-testid="giftbox">
+      <span className="gb-face gb-back" />
+      <span className="gb-face gb-left" />
+      <span className="gb-face gb-bottom" />
+      <span className="gb-glow" />
+      <span className="gb-face gb-right">
+        <i className="gb-ribbon" />
+      </span>
+      <span className="gb-face gb-front">
+        <i className="gb-ribbon" />
+      </span>
+      <span className="gb-lid">
+        <span className="gb-lid-part gb-lid-left" />
+        <span className="gb-lid-part gb-lid-top">
+          <i className="gb-ribbon" />
+          <i className="gb-ribbon gb-ribbon-cross" />
+        </span>
+        <span className="gb-lid-part gb-lid-right">
+          <i className="gb-ribbon" />
+        </span>
+        <span className="gb-lid-part gb-lid-front">
+          <i className="gb-ribbon" />
+        </span>
+        <span className="gb-bow" />
+      </span>
+    </span>
+  );
+}
+
+/** The enchanted garden picture that fills the screen behind the entrance and the waiting page. */
+export function GardenBackdrop() {
+  return (
+    <div key="garden" aria-hidden="true" className="backdrop-in fixed inset-0 z-0">
+      <img
+        src={gardenUrl}
+        alt=""
+        width={1600}
+        height={1200}
+        fetchPriority="high"
+        className="size-full object-cover"
+      />
+      <div className="absolute inset-0 bg-linear-to-b from-background/50 via-background/30 to-background/75" />
+    </div>
+  );
+}
+
 
 function GiftBoxScene({
   name,
@@ -291,32 +327,7 @@ function GiftBoxScene({
         aria-label="Open the gift box"
         className="giftbox-stage mt-2 rounded-3xl outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <span className="giftbox block" data-stage={stage} data-testid="giftbox">
-          <span className="gb-face gb-back" />
-          <span className="gb-face gb-left" />
-          <span className="gb-face gb-bottom" />
-          <span className="gb-glow" />
-          <span className="gb-face gb-right">
-            <i className="gb-ribbon" />
-          </span>
-          <span className="gb-face gb-front">
-            <i className="gb-ribbon" />
-          </span>
-          <span className="gb-lid">
-            <span className="gb-lid-part gb-lid-left" />
-            <span className="gb-lid-part gb-lid-top">
-              <i className="gb-ribbon" />
-              <i className="gb-ribbon gb-ribbon-cross" />
-            </span>
-            <span className="gb-lid-part gb-lid-right">
-              <i className="gb-ribbon" />
-            </span>
-            <span className="gb-lid-part gb-lid-front">
-              <i className="gb-ribbon" />
-            </span>
-            <span className="gb-bow" />
-          </span>
-        </span>
+        <GiftBox stage={stage} />
       </button>
 
       {stage === "open" ? (

@@ -10,7 +10,7 @@ import { Lock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Atmosphere } from "@/components/Atmosphere";
-import { Journey } from "@/components/Journey";
+import { GardenBackdrop, GiftBox, Journey } from "@/components/Journey";
 import { getCapsule } from "@/lib/capsules.functions";
 import { splitRemaining } from "@/lib/countdown";
 
@@ -50,7 +50,8 @@ export const Route = createFileRoute("/c/$slug")({
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-dvh">
+    <div className="relative min-h-dvh overflow-x-hidden">
+      <GardenBackdrop />
       <Atmosphere />
       <main className="relative z-10 mx-auto flex min-h-dvh w-full max-w-xl flex-col items-center justify-center px-5 py-14 text-center">
         {children}
@@ -150,12 +151,15 @@ function CapsulePage() {
   return (
     <Shell>
       <p className="text-xs uppercase tracking-[0.4em] text-muted-foreground">
-        A gift capsule
+        A little world is waiting
       </p>
-      <div className="seal-ring mt-8 flex size-24 items-center justify-center rounded-full bg-card/60 text-primary">
-        <Lock className="size-9" aria-hidden="true" />
+      <div className="giftbox-stage relative mt-2" aria-hidden="true">
+        <GiftBox stage="closed" />
+        <span className="seal-ring absolute bottom-2 left-1/2 flex size-11 -translate-x-1/2 items-center justify-center rounded-full bg-card/80 text-primary backdrop-blur-sm">
+          <Lock className="size-5" />
+        </span>
       </div>
-      <h1 className="mt-8 font-display text-5xl font-medium leading-tight sm:text-6xl">
+      <h1 className="mt-6 font-display text-5xl font-medium leading-tight sm:text-6xl">
         For <span className="text-gold-gradient italic">{data.recipientName}</span>
       </h1>
       {from ? <p className="mt-2 font-display text-xl italic text-muted-foreground">{from}</p> : null}
@@ -190,7 +194,7 @@ function CapsulePage() {
           : ""}
       </p>
       <p className="mt-2 text-sm text-muted-foreground/80">
-        The message stays sealed until then. No peeking.
+        The gift box opens by itself when the time comes. No peeking.
       </p>
     </Shell>
   );
